@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Gradient for the roof (Vibrant Eco Green to Forest Green) -->
+    <linearGradient id="roofGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4caf50" />
+      <stop offset="50%" stop-color="#2e7d32" />
+      <stop offset="100%" stop-color="#1b5e20" />
+    </linearGradient>
+    
+    <!-- Gradient for the leaves (Fresh Lime to Vibrant Green) -->
+    <linearGradient id="leafGreen" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2e7d32" />
+      <stop offset="100%" stop-color="#81c784" />
+    </linearGradient>
+    
+    <!-- Gradient for the mud house walls (Warm Earth/Clay Gold) -->
+    <linearGradient id="wallGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e5a93b" />
+      <stop offset="50%" stop-color="#c6841e" />
+      <stop offset="100%" stop-color="#935c06" />
+    </linearGradient>
+
+    <!-- Gradient for the glowing window -->
+    <linearGradient id="glowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff9c4" />
+      <stop offset="100%" stop-color="#fbc02d" />
+    </linearGradient>
+    
+    <!-- Dark deep brown for the door -->
+    <linearGradient id="doorGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5d4037" />
+      <stop offset="100%" stop-color="#3e2723" />
+    </linearGradient>
+  </defs>
+
+  <!-- Leaf Sprout at the Top Peak -->
+  <!-- Stem -->
+  <path d="M 256,150 L 256,90" stroke="url(#leafGreen)" stroke-width="12" stroke-linecap="round" fill="none" />
+  <!-- Left Leaf -->
+  <path d="M 256,90 C 210,80 190,50 190,20 C 230,20 250,60 256,90 Z" fill="url(#leafGreen)" />
+  <!-- Right Leaf -->
+  <path d="M 256,90 C 302,80 322,50 322,20 C 282,20 262,60 256,90 Z" fill="url(#leafGreen)" />
+
+  <!-- Mud House Walls (Under the roof) -->
+  <path d="M 120,320 L 120,460 C 120,475 135,490 150,490 L 362,490 C 377,490 392,475 392,460 L 392,320 C 350,290 300,260 256,260 C 212,260 162,290 120,320 Z" fill="url(#wallGrad)" />
+
+  <!-- Cozy Circular Window (Glowing warm light) -->
+  <circle cx="256" cy="340" r="32" fill="url(#glowGrad)" />
+  <path d="M 256,308 L 256,372" stroke="#935c06" stroke-width="4" stroke-linecap="round" />
+  <path d="M 224,340 L 288,340" stroke="#935c06" stroke-width="4" stroke-linecap="round" />
+
+  <!-- Traditional Arch Door -->
+  <path d="M 216,490 L 216,420 C 216,398 234,380 256,380 C 278,380 296,398 296,420 L 296,490 Z" fill="url(#doorGrad)" />
+
+  <!-- Beautiful Sweeping Eco-Friendly Rooftop -->
+  <path d="M 32,340 C 120,270 190,200 256,140 C 322,200 392,270 480,340 C 430,380 360,300 256,220 C 152,300 82,380 32,340 Z" fill="url(#roofGrad)" />
+</svg>

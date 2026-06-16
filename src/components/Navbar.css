@@ -1,0 +1,318 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--navbar-height);
+  z-index: 1000;
+  transition: all var(--transition-slow);
+  /* Always visible light glass background */
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(20px) saturate(1.1);
+  -webkit-backdrop-filter: blur(20px) saturate(1.1);
+  border-bottom: 1px solid rgba(44, 93, 61, 0.08);
+  box-shadow:
+    0 4px 20px rgba(30, 44, 34, 0.04),
+    0 1px 0 rgba(255, 255, 255, 0.8) inset;
+}
+
+/* Stronger glassmorphism on scroll */
+.navbar--scrolled {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(30px) saturate(1.2);
+  -webkit-backdrop-filter: blur(30px) saturate(1.2);
+  border-bottom: 1px solid rgba(44, 93, 61, 0.12);
+  box-shadow:
+    0 6px 30px rgba(30, 44, 34, 0.06),
+    0 1px 0 rgba(255, 255, 255, 0.9) inset;
+}
+
+/* Accent bottom line — "rooftop rail" effect */
+.navbar--scrolled::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      var(--color-primary-light) 15%,
+      var(--color-accent) 50%,
+      var(--color-primary-light) 85%,
+      transparent 100%);
+  opacity: 0.5;
+}
+
+/* Subtle wood-grain texture on scrolled navbar */
+.navbar--scrolled::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(90deg,
+      transparent,
+      transparent 40px,
+      rgba(44, 93, 61, 0.015) 40px,
+      rgba(44, 93, 61, 0.015) 80px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+/* ---- Logo Image ---- */
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  z-index: 1001;
+  flex-shrink: 0;
+}
+
+.navbar__logo-img {
+  height: 100px;
+  width: auto;
+  object-fit: contain;
+  background: transparent;
+  padding: 4px;
+  border: none;
+  box-shadow: none;
+  /* Soft natural drop shadows for light background */
+  filter:
+    drop-shadow(0 2px 8px rgba(44, 93, 61, 0.12))
+    drop-shadow(0 4px 16px rgba(195, 106, 62, 0.08));
+  transition: all var(--transition-base);
+}
+
+.navbar__logo:hover .navbar__logo-img {
+  background: transparent;
+  filter:
+    drop-shadow(0 4px 12px rgba(44, 93, 61, 0.2))
+    drop-shadow(0 8px 24px rgba(195, 106, 62, 0.12));
+  transform: translateY(-3px) scale(1.07);
+}
+
+/* ---- Desktop Links ---- */
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.navbar__link {
+  position: relative;
+  padding: 0.5rem 1.1rem;
+  font-family: var(--font-accent);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  transition: color var(--transition-fast), transform var(--transition-fast);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  /* 3D perspective on hover */
+  transform-style: preserve-3d;
+  perspective: 600px;
+}
+
+/* Gold underline indicator */
+.navbar__link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  border-radius: var(--radius-full);
+  transition: width var(--transition-base);
+  box-shadow: 0 0 8px var(--color-accent-glow);
+}
+
+.navbar__link:hover {
+  color: var(--color-text-heading);
+  transform: translateY(-2px);
+}
+
+.navbar__link:hover::after,
+.navbar__link--active::after {
+  width: 60%;
+}
+
+.navbar__link--active {
+  color: var(--color-accent);
+  text-shadow: 0 0 16px rgba(212, 175, 55, 0.3);
+}
+
+/* ---- CTA Button — Premium Gold ---- */
+.navbar__cta {
+  padding: 0.55rem 1.4rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  /* 3D press effect */
+  box-shadow:
+    0 4px 15px var(--color-accent-glow),
+    0 2px 0 rgba(0, 0, 0, 0.2) inset;
+  animation: glowPulse 4s ease-in-out infinite;
+}
+
+.navbar__cta:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow:
+    0 6px 25px var(--color-accent-glow),
+    0 1px 0 rgba(0, 0, 0, 0.15) inset,
+    var(--shadow-glow-gold);
+}
+
+/* ---- Hamburger ---- */
+.navbar__hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  z-index: 1001;
+}
+
+.navbar__hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--color-text-primary);
+  border-radius: var(--radius-full);
+  transition: all var(--transition-base);
+  transform-origin: center;
+}
+
+.navbar__hamburger--open span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+  background: var(--color-accent);
+}
+
+.navbar__hamburger--open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.navbar__hamburger--open span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+  background: var(--color-accent);
+}
+
+/* ---- Mobile Menu — Full-screen glass ---- */
+.navbar__mobile {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(40px) saturate(1.1);
+  -webkit-backdrop-filter: blur(40px) saturate(1.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xl);
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--transition-slow);
+  z-index: 1000;
+}
+
+/* Decorative gold corner accents */
+.navbar__mobile::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 200px;
+  background: radial-gradient(ellipse at top, rgba(212, 175, 55, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.navbar__mobile::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 200px;
+  background: radial-gradient(ellipse at bottom, rgba(46, 125, 50, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.navbar__mobile--open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.navbar__mobile-logo {
+  height: 110px;
+  width: auto;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 0 6px rgba(255, 255, 255, 0.9))
+    drop-shadow(0 0 20px rgba(212, 175, 55, 0.5))
+    drop-shadow(0 4px 16px rgba(0, 0, 0, 0.5));
+  margin-bottom: var(--space-md);
+}
+
+.navbar__mobile-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.navbar__mobile--open .navbar__mobile-links li {
+  animation: fadeInUp 0.4s ease forwards;
+  opacity: 0;
+}
+
+.navbar__mobile-link {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  color: var(--color-text-secondary);
+  transition: color var(--transition-fast), letter-spacing var(--transition-fast), text-shadow var(--transition-fast);
+  padding: var(--space-sm) var(--space-xl);
+}
+
+.navbar__mobile-link:hover,
+.navbar__mobile-link--active {
+  color: var(--color-accent);
+  letter-spacing: 0.06em;
+  text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+}
+
+.navbar__mobile-cta {
+  margin-top: var(--space-md);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 900px) {
+
+  .navbar__links,
+  .navbar__cta {
+    display: none;
+  }
+
+  .navbar__hamburger {
+    display: flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar__logo-img {
+    height: 68px;
+  }
+}

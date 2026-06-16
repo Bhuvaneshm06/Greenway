@@ -1,0 +1,216 @@
+/* ============================================
+   Footer Styles — Premium Dark Luxury Edition
+   ============================================ */
+
+.footer {
+  position: relative;
+  background: linear-gradient(180deg, var(--color-bg-primary) 0%, var(--color-bg-tertiary) 100%);
+  margin-top: var(--space-4x5);
+  overflow: hidden;
+  border-top: 1px solid rgba(44, 93, 61, 0.08);
+}
+
+/* Subtle background rooftop image */
+.footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/images/stats-bg.png');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.05;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Thatch-inspired top edge */
+.footer__wave {
+  position: absolute;
+  top: -60px;
+  left: 0;
+  right: 0;
+  height: 60px;
+  color: var(--color-bg-primary);
+  line-height: 0;
+  z-index: 1;
+}
+
+.footer__wave svg {
+  width: 100%;
+  height: 100%;
+}
+
+.footer__content {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: var(--space-3xl);
+  padding-top: var(--space-4x1);
+  padding-bottom: var(--space-3xl);
+  position: relative;
+  z-index: 2;
+}
+
+/* Brand */
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.footer__logo-link {
+  display: inline-block;
+}
+
+.footer__logo-img {
+  height: 70px;
+  width: auto;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 2px 8px rgba(44, 93, 61, 0.12)) brightness(0.95);
+  transition: filter var(--transition-base), transform var(--transition-base);
+}
+
+.footer__logo-img:hover {
+  filter:
+    drop-shadow(0 4px 14px rgba(44, 93, 61, 0.22)) brightness(1);
+  transform: translateY(-2px);
+}
+
+.footer__description {
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+}
+
+.footer__social {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.footer__social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  background: rgba(44, 93, 61, 0.03);
+  border: 1px solid rgba(44, 93, 61, 0.08);
+  border-radius: var(--radius-md);
+  font-size: 1.2rem;
+  transition: all var(--transition-spring);
+  perspective: var(--perspective);
+}
+
+.footer__social-link:hover {
+  background: rgba(44, 93, 61, 0.08);
+  border-color: var(--color-primary);
+  transform: translateY(-3px) rotate(5deg) translateZ(10px);
+  box-shadow:
+    var(--shadow-glass),
+    var(--shadow-glow-green);
+}
+
+/* Columns */
+.footer__column-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  color: var(--color-text-heading);
+  margin-bottom: var(--space-lg);
+  position: relative;
+  padding-bottom: var(--space-sm);
+}
+
+.footer__column-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 30px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  border-radius: var(--radius-full);
+}
+
+.footer__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.footer__link {
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+  transition: all var(--transition-fast);
+  padding: var(--space-xs) 0;
+  display: inline-block;
+  text-decoration: none;
+}
+
+.footer__link:hover {
+  color: var(--color-primary);
+  transform: translateX(4px);
+  text-shadow: 0 0 10px rgba(44, 93, 61, 0.15);
+}
+
+/* Bottom Bar */
+.footer__bottom {
+  border-top: 1px solid rgba(44, 93, 61, 0.08);
+  padding: var(--space-lg) 0;
+  position: relative;
+  z-index: 2;
+  background: rgba(44, 93, 61, 0.02);
+}
+
+.footer__bottom-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.footer__bottom-tagline {
+  color: var(--color-primary-light);
+  font-weight: 500;
+}
+
+/* ========== Responsive Breakpoints ========== */
+
+/* Laptop / Small Desktop (1024px) */
+@media (max-width: 1024px) {
+  .footer__content {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2xl);
+  }
+
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Tablet (768px) */
+@media (max-width: 768px) {
+  .footer__content {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl);
+    padding-top: var(--space-3xl);
+  }
+
+  .footer__bottom-inner {
+    flex-direction: column;
+    gap: var(--space-sm);
+    text-align: center;
+  }
+}
+
+/* Small Phones (480px) */
+@media (max-width: 480px) {
+  .footer__content {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  .footer__logo-img {
+    height: 56px;
+  }
+}
